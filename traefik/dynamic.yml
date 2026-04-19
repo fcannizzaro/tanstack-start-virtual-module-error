@@ -1,0 +1,27 @@
+http:
+  routers:
+    app:
+      rule: Host(`app.localhost`)
+      entryPoints:
+        - websecure
+      service: app
+      tls: {}
+
+  services:
+    app:
+      loadBalancer:
+        servers:
+          - url: http://host.docker.internal:3000
+        responseForwarding:
+          flushInterval: 0s
+
+  middlewares:
+    fix-hash-encoding:
+      replacePathRegex:
+        regex: "#"
+        replacement: "%23"
+
+tls:
+  certificates:
+    - certFile: /etc/traefik/certs/app.localhost.pem
+      keyFile: /etc/traefik/certs/app.localhost-key.pem
