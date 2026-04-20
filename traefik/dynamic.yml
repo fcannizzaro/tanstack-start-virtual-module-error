@@ -15,12 +15,6 @@ http:
         responseForwarding:
           flushInterval: 0s
 
-  middlewares:
-    fix-hash-encoding:
-      replacePathRegex:
-        regex: "#"
-        replacement: "%23"
-
 tls:
   certificates:
     - certFile: /etc/traefik/certs/app.localhost.pem
